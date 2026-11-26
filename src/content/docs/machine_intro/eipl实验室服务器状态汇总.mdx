@@ -3,10 +3,12 @@ title: 实验室服务器配置与登录手册
 description: EIPL 实验室五台服务器的配置、负责人、服务访问方式与普通用户使用说明。
 sidebar:
   label: 服务器状态与登录
-  order: 1
+  order: 0
+  
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
+import ServerStatusButton from '../../../components/ServerStatusButton.astro';
 
 
 五台机器按各自使用人群手动管理，本文记录现有配置与登录方式，不采用 Ansible /HCL 统一管理。
@@ -15,7 +17,10 @@ import { LinkButton } from '@astrojs/starlight/components';
 未提供的信息以“未提供”标注，具体配置以对应机器和负责人确认为准。
 :::
 
-## 机器与使用人群
+<ServerStatusButton />
+
+
+##  
 
 | 机器 | 状态 | 负责人 | 内存 | 显卡 | 系统 | 主要的在用人群 | 磁盘 | LVM 状态 | 数据盘(机械盘)挂载目录 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -169,10 +174,10 @@ Conda: 一般已由管理员全局安装，具体以所在机器为准。
 
 ## 各机器使用手册
 
-<LinkButton href="../manuals/eipl01/" variant="secondary" icon="right-arrow">1 号机普通用户使用手册</LinkButton>
+<LinkButton href="../eipl01/" variant="secondary" icon="right-arrow">1 号机普通用户使用手册</LinkButton>
 
-<LinkButton href="../manuals/eipl02/" variant="secondary" icon="right-arrow">2 号机普通用户使用手册</LinkButton>
+<LinkButton href="../eipl02/" variant="secondary" icon="right-arrow">2 号机普通用户使用手册</LinkButton>
 
-<LinkButton href="../manuals/eipl03/" variant="secondary" icon="right-arrow">3 号机普通用户使用手册</LinkButton>
+<LinkButton href="../eipl03/" variant="secondary" icon="right-arrow">3 号机普通用户使用手册</LinkButton>
 
-<LinkButton href="../manuals/eipl05/" variant="secondary" icon="right-arrow">5 号机普通用户使用手册</LinkButton>
+<LinkButton href="../eipl05/" variant="secondary" icon="right-arrow">5 号机普通用户使用手册</LinkButton>

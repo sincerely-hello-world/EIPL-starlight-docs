@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import mermaid from 'astro-mermaid';
+// Sidebar entries are maintained in config/sidebar.mjs.
 import sidebar from './config/sidebar.mjs';
 
 // URL paths are deployment settings, independent of package and Worker names.

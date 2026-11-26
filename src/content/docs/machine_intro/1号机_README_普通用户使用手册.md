@@ -1,13 +1,14 @@
 ---
 title: 实验室 1 号机｜普通用户使用手册
 description: EIPL 实验室 1 号机的普通用户登录、数据存放与环境使用说明。
-slug: machine_intro/manuals/eipl01
+slug: machine_intro/eipl01
 sidebar:
   label: 1 号机使用手册
   order: 1
 ---
-
 更新：2026-10-22。适用于管理员已创建账号及个人数据目录的新成员。
+
+<ServerStatusButton />
 
 ## 1. 首次登录与修改密码
 
@@ -31,13 +32,13 @@ passwd
 
 ## 2. 文件应该放在哪里
 
-| 入口 | 用途 |
-|---|---|
-| `~` 或 `/home/yourname` | 个人家目录，适合配置文件和小型代码 |
-| `~/data` | 个人数据盘入口，实际指向 `/data/users/yourname` |
-| `~/data/projects` | 项目代码 |
-| `~/data/datasets` | 数据集 |
-| `~/data/models`、`~/data/runs` | 模型和训练输出 |
+| 入口                               | 用途                                              |
+| ---------------------------------- | ------------------------------------------------- |
+| `~` 或 `/home/yourname`        | 个人家目录，适合配置文件和小型代码                |
+| `~/data`                         | 个人数据盘入口，实际指向 `/data/users/yourname` |
+| `~/data/projects`                | 项目代码                                          |
+| `~/data/datasets`                | 数据集                                            |
+| `~/data/models`、`~/data/runs` | 模型和训练输出                                    |
 
 首次使用可创建以下目录：
 
@@ -56,13 +57,13 @@ mkdir -p ~/data/{projects,datasets,models,runs}
 
 1 号机提供可直接使用的公共深度学习环境，无需重复安装 Miniconda 和 PyTorch：
 
-| 项目 | 版本或配置 |
-|---|---|
-| GPU | RTX 3080，10GB 显存 |
-| Python | 3.12.15 |
-| PyTorch | 2.9.1+cu126 |
+| 项目                     | 版本或配置                 |
+| ------------------------ | -------------------------- |
+| GPU                      | RTX 3080，10GB 显存        |
+| Python                   | 3.12.15                    |
+| PyTorch                  | 2.9.1+cu126                |
 | torchvision / torchaudio | 0.24.1+cu126 / 2.9.1+cu126 |
-| CUDA 运行库 | 12.6 |
+| CUDA 运行库              | 12.6                       |
 
 在 Bash 终端运行；如果 `source` 提示不存在，先输入 `bash`：
 

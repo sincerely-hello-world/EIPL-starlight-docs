@@ -16,19 +16,18 @@ sidebar:
 
 | 目录 | 放什么内容 | 示例 |
 | --- | --- | --- |
-| `src/content/docs/machine_intro/` | 实验室服务器介绍、配置与使用说明 | 服务器状态汇总；各机器手册放在 `manuals/` 下 |
+| `src/content/docs/machine_intro/` | 实验室服务器介绍、配置与使用说明 | `eipl实验室服务器状态汇总.mdx` 与各机器手册直接放在该目录下 |
 | `src/content/docs/env_guides/` | 开发环境、语言和包管理工具教程 | `mise.md`、`nodejs.md`、`python.md` |
 | `src/content/docs/others/` | 暂时不属于以上分类的其他说明 | 新建 `faq.md` 记录通用问题；目前该目录为空 |
 | `src/content/docs/write_guides/` | 本文档站的写作与维护指南 | 本页、Markdown 示例和页面配置速查 |
 
-例如，新增工具安装教程应放入 `env_guides/`，新增服务器手册应放入 `machine_intro/manuals/`。`write_guides/` 专门讲解文档站本身，不作为所有新文章的默认位置。
+例如，新增工具安装教程应放入 `env_guides/`，新增服务器手册应放入 `machine_intro/`。`write_guides/` 专门讲解文档站本身，不作为所有新文章的默认位置。
 
 ```text title="文档目录"
 src/content/docs/
 ├── index.mdx                 文档首页
-├── machine_intro/           服务器说明
-│   ├── eipl实验室服务器状态汇总.mdx
-│   └── manuals/             各机器使用手册
+├── machine_intro/           服务器汇总与各机器手册
+│   └── eipl实验室服务器状态汇总.mdx
 ├── env_guides/              环境与包管理
 │   ├── mise.md
 │   ├── nodejs.md
@@ -129,13 +128,7 @@ const manualSidebar = [
   { label: '文档首页', slug: '' },
   {
     label: '实验室服务器',
-    items: [
-      { slug: 'machine_intro/eipl实验室服务器状态汇总' },
-      {
-        label: '各机器使用手册',
-        items: [{ autogenerate: { directory: 'machine_intro/manuals' } }],
-      },
-    ],
+    items: [{ autogenerate: { directory: 'machine_intro' } }],
   },
   {
     label: '开发环境与包管理',
@@ -157,9 +150,7 @@ const manualSidebar = [
 ```text
 文档首页
 实验室服务器
-├── 服务器状态汇总页
-└── 各机器使用手册
-    └── 自动读取 machine_intro/manuals/ 中的文章
+└── 自动读取 machine_intro/ 中的文章（服务器状态汇总排在最前）
 开发环境与包管理
 └── 自动读取 env_guides/ 中的文章
 astro静态文档使用参考
@@ -179,8 +170,7 @@ astro静态文档使用参考
 
 ### 新增目录与文章是否需要改配置
 
-- 放入 `env_guides/`、`write_guides/`、`others/` 或 `machine_intro/manuals/`：已经配置自动导航，新增文章会自动出现。
-- 放入 `machine_intro/` 根目录：当前这里只手动列出了服务器汇总页，新文章仍需要增加对应 `slug`，或调整该分组的自动导航范围。
+- 放入 `env_guides/`、`write_guides/`、`others/` 或 `machine_intro/`：已经配置自动导航，新增文章会自动出现。
 - 在 `src/content/docs/` 下新建其他同级目录：自动扫描并追加为顶层分组，默认以目录名作为分组名称，其下文章自动生成导航。
 
 例如，新建 `src/content/docs/research_notes/` 并添加带有 `title` 的 `.md` 文档后，无需修改配置，就会在现有手动分组之后出现 `research_notes` 分组。新目录按名称排序，隐藏目录不参与扫描；空目录虽然会被扫描，但没有可展示的文章。

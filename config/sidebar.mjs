@@ -9,13 +9,7 @@ const manualSidebar = [
 	{ label: '文档首页', slug: '' },
 	{
 		label: '实验室服务器',
-		items: [
-			{ slug: 'machine_intro/eipl实验室服务器状态汇总' },
-			{
-				label: '各机器使用手册',
-				items: [{ autogenerate: { directory: 'machine_intro/manuals' } }],
-			},
-		],
+		items: [{ autogenerate: { directory: 'machine_intro' } }],
 	},
 	{
 		label: '开发环境与包管理',

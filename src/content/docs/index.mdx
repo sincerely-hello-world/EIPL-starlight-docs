@@ -5,29 +5,39 @@ hero:
   title: EIPL-LAB文档
   tagline: 实验室服务器配置与使用说明，以及 Astro 文档写作参考。
   actions:
+    - text: 服务器状态汇总
+      link: "http://47.101.138.102:61001"
+      icon: external
     - text: 添加第一篇文档
       link: ./write_guides/adding-documents/
-      icon: right-arrow
-    - text: 浏览组件示例
-      link: ./write_guides/components/
       variant: secondary
+
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Card, CardGrid, LinkCard,LinkButton } from '@astrojs/starlight/components';
+
+## 服务器状态汇总面板
+
+
+<CardGrid>
+  <LinkCard title="服务器状态面板" href="http://47.101.138.102:61001" description="查看服务器的实时状态，显存占用，磁盘占用以及网络状态"  />
+</CardGrid>
+
+---
 
 ## 服务器说明文档
 
 本文档是记录实验室的服务器配置和基本使用说明。
 
 <CardGrid>
-  <LinkCard title="服务器状态与登录汇总" href="./machine_intro/eipl实验室服务器状态汇总/" description="查看五台服务器的硬件配置、负责人、SSH 端口、1Panel 入口和数据盘安排。" />
-  <LinkCard title="1 号机普通用户使用手册" href="./machine_intro/manuals/eipl01/" description="了解首次登录、个人数据目录、公共 PyTorch 环境，以及 VS Code 远程开发和训练。" />
-  <LinkCard title="2 号机普通用户使用手册" href="./machine_intro/manuals/eipl02/" description="查看个人账号与 SSH 配置，了解数据盘目录、存储分配和文件存放建议。" />
-  <LinkCard title="3 号机普通用户使用手册" href="./machine_intro/manuals/eipl03/" description="了解登录和数据存放方式，启用公共 Python 与 PyTorch 环境，并选择显卡运行训练。" />
-  <LinkCard title="5 号机普通用户使用手册" href="./machine_intro/manuals/eipl05/" description="了解首次登录、公共 Conda 与个人环境、文件上传，以及训练任务和日志管理。" />
+  <LinkCard title="服务器维护人员" href="./machine_intro/eipl实验室服务器状态汇总/" description="查看五台服务器的硬件配置、负责人、SSH 端口、1Panel 入口和数据盘安排。" />
+  <LinkCard title="1 号机普通用户使用手册" href="./machine_intro/eipl01/" description="了解首次登录、个人数据目录、公共 PyTorch 环境，以及 VS Code 远程开发和训练。" />
+  <LinkCard title="2 号机普通用户使用手册" href="./machine_intro/eipl02/" description="查看个人账号与 SSH 配置，了解数据盘目录、存储分配和文件存放建议。" />
+  <LinkCard title="3 号机普通用户使用手册" href="./machine_intro/eipl03/" description="了解登录和数据存放方式，启用公共 Python 与 PyTorch 环境，并选择显卡运行训练。" />
+  <LinkCard title="5 号机普通用户使用手册" href="./machine_intro/eipl05/" description="了解首次登录、公共 Conda 与个人环境、文件上传，以及训练任务和日志管理。" />
 </CardGrid>
 
-## 了解astro文档
+## astro文档
 
 这个项目使用 Astro 与 Starlight。页面源码都在 `src/content/docs/` 中；打开源码，可以同时看到写法与网页中的实际效果。
 

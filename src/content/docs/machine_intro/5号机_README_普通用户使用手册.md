@@ -1,7 +1,7 @@
 ---
 title: 实验室 5 号机｜普通用户使用手册
 description: EIPL 实验室 5 号机的普通用户登录、数据存放与环境使用说明。
-slug: machine_intro/manuals/eipl05
+slug: machine_intro/eipl05
 sidebar:
   label: 5 号机使用手册
   order: 5
