@@ -156,7 +156,7 @@ const title = 'Astro 文档实验室';
 src/
 ├── content/
 │   └── docs/
-│       ├── index.mdx
+│       ├── 文档首页.mdx
 │       ├── write_guides/
 │       │   ├── adding-documents.mdx
 │       │   ├── markdown.md

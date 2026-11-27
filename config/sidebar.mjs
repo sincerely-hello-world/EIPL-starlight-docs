@@ -6,7 +6,7 @@ import { readdirSync } from 'node:fs';
 
 /** @type {Sidebar} */
 const manualSidebar = [
-	{ label: '文档首页', slug: '' },
+	{ label: '文档首页', slug: 'index' }, // 对应 src/content/docs/文档首页.mdx
 	{
 		label: '实验室服务器',
 		items: [{ autogenerate: { directory: 'machine_intro' } }],
@@ -45,12 +45,14 @@ export function createSidebar(entries, docsDirectory) {
 	/** @param {Sidebar} items */
 	function collectDirectories(items) {
 		for (const item of items) {
-			const path = typeof item === 'string'
-				? item
-				: 'autogenerate' in item
-					? item.autogenerate.directory
-					: 'slug' in item ? item.slug : '';
-			const directory = path.split('/').filter(Boolean)[0];
+			let directory = '';
+			if (typeof item === 'object' && 'autogenerate' in item) {
+				directory = item.autogenerate.directory.split('/').filter(Boolean)[0] ?? '';
+			} else {
+				const slug = typeof item === 'string' ? item : 'slug' in item ? item.slug : '';
+				const segments = slug.split('/').filter(Boolean);
+				if (segments.length > 1) directory = segments[0];
+			}
 			if (directory) configuredDirectories.add(directory);
 			if (typeof item === 'object' && 'items' in item) collectDirectories(item.items);
 		}

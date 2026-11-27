@@ -140,7 +140,7 @@ flowchart LR
         home --> link
     end
     subgraph disk[机械数据盘]
-        target["/data/users/用户名"]
+        target["/data/personal/用户名"]
         files["数据集、模型、实验结果"]
         target --> files
     end
@@ -155,7 +155,7 @@ flowchart LR
 | --- | --- | --- |
 | eipl 01 | `~/data` | `/data/personal/用户名` |
 | eipl 02 | `~/public`、`~/personal` 等 |  `/mnt/data/public/用户名`、`/mnt/dataset/personal/用户名` |
-| eipl 03 | `~/data` | `/data/users/用户名` |
+| eipl 03 | `~/data` | `/data/personal/用户名` |
 | eipl 04 | 未提供 | 未提供 |
 | eipl 05 | `~/data` | `/data/personal/用户名` |
 

@@ -25,7 +25,7 @@ sidebar:
 
 ```text title="文档目录"
 src/content/docs/
-├── index.mdx                 文档首页
+├── 文档首页.mdx              网站首页（设置 slug: index 对应根路径 /）
 ├── machine_intro/           服务器汇总与各机器手册
 │   └── eipl实验室服务器状态汇总.mdx
 ├── env_guides/              环境与包管理
@@ -125,7 +125,7 @@ sidebar:
 
 ```js title="config/sidebar.mjs · sidebar 数组"
 const manualSidebar = [
-  { label: '文档首页', slug: '' },
+  { label: '文档首页', slug: 'index' },
   {
     label: '实验室服务器',
     items: [{ autogenerate: { directory: 'machine_intro' } }],
@@ -199,6 +199,7 @@ pnpm astro dev --background
 
 | 文档文件 | 页面地址 |
 | --- | --- |
+| `src/content/docs/文档首页.mdx`（设置 `slug: index`） | `/` |
 | `src/content/docs/env_guides/new-tool.md` | `/env_guides/new-tool/` |
 | `src/content/docs/others/faq.md` | `/others/faq/` |
 | `src/content/docs/write_guides/adding-documents.mdx` | `/write_guides/adding-documents/` |

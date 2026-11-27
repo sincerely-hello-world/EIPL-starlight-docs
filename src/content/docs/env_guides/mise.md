@@ -1,94 +1,58 @@
 ---
 title: mise 使用指南
-description: 从安装和工具选择开始，使用 mise.toml 复现环境，并通过 task 与 env 管理项目命令和环境变量。
+description: 简明介绍 mise 安装、多语言工具配置（Node.js、Python、Go、Rust、Java）、常用增删查改指令及 task 与 env 进阶用法。
 sidebar:
   label: mise 使用指南
   order: 1
 ---
-mise 可以统一管理开发工具版本、项目环境变量和常用任务。将配置写入 `mise.toml` 并随项目提交，其他人就能按同一份配置准备开发环境。
 
-## 1. 安装 mise
+mise 是轻量级的多语言开发工具与环境管理器，可统一管理 Node.js、Python、Go、Rust、Java 等工具版本，并支持项目级任务脚本与环境变量。
 
-### 安装程序
+## 安装 mise
 
-Linux / macOS 可以使用官方安装脚本：
+Linux / macOS 使用官方脚本一键安装，并将自动激活配置写入终端（以 Bash / Zsh 为例）：
 
 ```sh
+# 1. 下载并安装（默认位于 ~/.local/bin/mise）
 curl -fsSL https://mise.run | sh
-```
 
-默认安装位置是 `~/.local/bin/mise`。安装完成后验证：
+# 2. 配置终端自动激活（按所用 shell 二选一执行一次）
+echo 'eval "$(~/.local/bin/mise activate bash)"' >> ~/.bashrc
+# zsh 用户：echo 'eval "$(~/.local/bin/mise activate zsh)"' >> ~/.zshrc
 
-```sh
-~/.local/bin/mise --version
-```
-
-其他安装方式及 Windows 安装步骤见 [mise 官方安装指南](https://mise.jdx.dev/installing-mise.html)。
-
-### 激活终端环境
-
-安装 mise 后，还需要让终端自动加载项目的工具和环境变量。根据使用的 shell，将下面对应的一行添加到配置文件中一次。
-
-```sh
-eval "$(~/.local/bin/mise activate bash)"
-```
-
-```sh
-eval "$(~/.local/bin/mise activate zsh)"
-```
-
-如果通过系统包管理器安装，按实际安装路径调整上面的命令；已在 `PATH` 中时可以直接写 `mise activate bash` 或 `mise activate zsh`。
-
-重新打开终端，然后检查：
-
-```sh
+# 3. 重新加载配置并验证
+source ~/.bashrc
 mise --version
-mise doctor
 ```
 
-完成激活后，进入不同项目目录，mise 会按项目配置切换工具版本和环境变量。更多 shell 的配置见 [Shell 激活说明](https://mise.jdx.dev/shells.html)。
+Windows 及其他 Shell 的配置方式见 [mise 官方安装文档](https://mise.jdx.dev/installing-mise.html)。
 
-## 2. 查找工具与选择版本
+## 使用 mise 安装语言工具
 
-### mise 支持哪些工具
-
-mise 支持多种语言运行时和命令行工具，例如 Node.js、Python、Go、Java、pnpm 和 uv。可以在终端搜索工具名称：
+mise 内置支持主流编程语言与命令行工具（无需手动安装插件），统一使用 `mise use <工具>@<版本>` 安装并启用：
 
 ```sh
-mise search
-mise search python
-mise search node
-mise search uv
+mise use node@26          # Node.js
+mise use python@3.12      # Python
+mise use go@latest        # Go (Golang)
+mise use rust@stable      # Rust
+mise use java@21          # Java (JDK)
 ```
 
-也可以使用交互式搜索：
+### 基础示例：安装 Node.js 与 pnpm 环境
+
+在项目目录中同时配置 Node.js 与 pnpm：
 
 ```sh
-mise search --interactive
+mkdir web-demo && cd web-demo
+mise use node@26 pnpm@latest
+
+# 验证当前生效版本
+node -v
+pnpm -v
 ```
 
-在线工具目录：[mise versions](https://mise-versions.jdx.dev/)。可以在其中搜索工具、查看可用版本及安装标识。
-
-找到工具后，查看它的远程可用版本，例如：
-
-```sh
-mise ls-remote node
-```
-
-搜索命令的完整说明见 [mise search](https://mise.jdx.dev/cli/search.html)。
-
-### mise use：为项目选择工具
-
-在项目根目录执行：
-
-```sh
-mise use node@26
-mise use pnpm@latest
-```
-
-`mise use` 会安装缺少的工具，并将版本要求写入所选项目配置，通常是 `mise.toml`。如果当前目录及其父目录没有项目配置，则在当前目录创建；已有父级配置时，默认可能写入该配置。需要明确写入当前目录时，可以使用 `mise use --path ./mise.toml node@26`。
-
-在新项目根目录执行上述命令后，配置类似：
+执行后会自动在当前目录生成 `mise.toml`：
 
 ```toml
 [tools]
@@ -96,94 +60,75 @@ node = "26"
 pnpm = "latest"
 ```
 
-启用 shell 集成后，下一次终端提示符刷新时即可使用选中的工具。
+后续依赖安装与包管理详见 [Node.js 与 pnpm](../nodejs/)。
 
-### mise use -g：设置个人默认工具
+### 多语言示例：Python、Go、Rust、Java
 
-```sh
-mise use -g node@26
-mise use -g uv@latest
-```
-
-`-g` 是 `--global` 的简写，写入个人全局配置，默认位置是 `~/.config/mise/config.toml`。
-
-| 命令                    | 配置范围     | 适用场景                         |
-| ----------------------- | ------------ | -------------------------------- |
-| `mise use node@26`    | 项目配置     | 为项目记录并共享工具版本         |
-| `mise use -g node@26` | 个人全局配置 | 为没有指定版本的项目提供默认工具 |
-
-项目为同一工具指定版本时，项目配置优先于全局默认版本。这里的“全局”是当前用户的默认配置，不会替所有用户修改系统环境。
-
-### 版本范围与固定版本
-
-- `node@26`：选择 26 系列，安装结果可能随可用版本变化。
-- `pnpm@latest`：选择最新可用版本，适合跟随更新的工具。
-- `mise use --pin node@26`：将解析到的完整版本号写入配置，便于团队统一版本。
-
-需要稳定复现时，优先记录完整版本号；`latest` 或只有主版本号的配置表达的是版本要求，不保证不同时间安装得到完全相同的版本。参数详见 [mise use](https://mise.jdx.dev/cli/use.html)。
-
-## 3. 使用 mise.toml 复现环境
-
-### 将工具配置随项目提交
-
-本仓库根目录的 `mise.toml` 声明了 Node.js 和 pnpm：
-
-```toml
-[tools]
-node = "26"
-pnpm = "latest"
-```
-
-其他人获取项目后，在仓库根目录执行：
+在同一套命令模式下，可快速准备其他语言环境：
 
 ```sh
-# 先查看配置，再信任该项目
-mise trust
+# Python 环境
+mise use python@3.12
+python --version
 
-# 安装配置中声明的工具
-mise install
+# Go (Golang) 环境
+mise use go@1.24
+go version
+
+# Rust 环境（包含 rustc 与 cargo）
+mise use rust@stable
+rustc --version
+cargo --version
+
+# Java 环境（安装 JDK 并自动配置 JAVA_HOME）
+mise use java@21
+java -version
 ```
 
-`mise install` 按已有配置安装工具，不需要逐个重新执行 `mise use`。项目依赖仍需由对应包管理器安装，例如本仓库还需执行 `pnpm install`。
+:::tip[Python 项目建议]
+实验室 Python 科研与深度学习项目推荐用 `mise use uv@latest` 安装 uv，再由 uv 管理 Python 版本与虚拟环境，详见 [Python 与 uv](../python/)。
+:::
 
-### 查看生效的工具：mise current
+## mise use 的便捷特性
 
-```sh
-mise current
-mise current node
-```
+相比传统版本管理工具（nvm、conda、gvm、sdkman 等分开安装配置），`mise use` 的核心便利在于：
 
-`mise current` 显示当前目录生效的工具及版本。要确认实际运行的版本，也可以执行对应工具的版本命令：
+- **一步到位**：单条命令同时完成**下载工具、写入 `mise.toml`、当前终端立即生效**（自动处理 `PATH`、`JAVA_HOME` 等环境配置）。
+- **进入目录自动切换**：不同项目声明各自版本后，`cd` 进出项目目录会自动切换对应的语言版本，互不干扰。
+- **团队环境一键复现**：将 `mise.toml` 随 Git 提交后，协作者拉取仓库只需执行以下命令即可装齐所有声明的工具：
+  ```sh
+  mise trust
+  mise install
+  ```
+- **项目级与个人全局自由组合**：
+  - `mise use node@26`：写入当前项目 `./mise.toml`（优先级最高，随项目共享）。
+  - `mise use -g node@26`：加 `-g` 写入个人全局默认配置 `~/.config/mise/config.toml`（仅对当前用户生效，不污染服务器系统环境）。
+  - `mise use --pin node@26`：加 `--pin` 将模糊版本号锁定为精确小版本写入配置。
 
-```sh
-node --version
-pnpm --version
-```
+## 常用指令速查（增删查改）
 
-### 查看加载的配置：mise config
+| 操作 | 命令 | 说明 |
+| :--- | :--- | :--- |
+| **增：项目安装** | `mise use <工具>@<版本>` | 安装工具并写入当前项目 `mise.toml` |
+| **增：全局安装** | `mise use -g <工具>@<版本>` | 安装工具并设为个人全局默认版本 |
+| **删：移除配置** | `mise unuse <工具>` | 从当前配置移除工具（加 `-g` 移除全局）并清理无用版本 |
+| **删：卸载版本** | `mise uninstall <工具>@<版本>` | 仅删除本地已安装的某版本文件，不改配置文件 |
+| **查：已装列表** | `mise ls` | 查看本机已安装的工具、版本及配置来源 |
+| **查：当前生效** | `mise current` | 查看当前目录实际生效的工具版本 |
+| **查：搜索工具** | `mise search <关键词>` | 搜索 mise 支持的工具名称 |
+| **查：可用版本** | `mise ls-remote <工具>` | 查看远程可安装的版本列表（如 `mise ls-remote java`） |
+| **改：切换版本** | `mise use <工具>@<新版本>` | 切换项目（或加 `-g` 全局）使用的工具版本 |
+| **改：升级版本** | `mise upgrade [工具]` | 在配置范围内升级工具；加 `--bump` 升至最新并更新配置 |
+| **复现环境** | `mise trust && mise install` | 信任当前项目并按 `mise.toml` 一键安装全部工具 |
+| **单次执行** | `mise exec -- <命令>` | 未配置 shell 激活时，在 mise 环境中执行单条命令 |
 
-```sh
-mise config
-```
+## 进阶用法：task 与 env
 
-`mise config` 列出当前加载的配置文件，方便确认项目配置和个人全局配置是否生效。遇到版本与预期不同的情况，先检查当前目录，再结合 `mise config` 与 `mise current` 定位来源。
-
-### 无需激活 shell 的运行方式
-
-脚本或尚未启用 shell 集成的终端，可以用 `mise exec` 在配置好的环境中执行单条命令：
-
-```sh
-mise exec -- node --version
-mise exec -- pnpm build
-```
-
-`--` 后面是需要运行的命令。工具版本和项目环境变量会应用于该命令。
-
-## 4. mise 进阶：task 与 env
+除管理语言版本外，`mise.toml` 还能统一管理项目的常用命令（`tasks`）与环境变量（`env`）。
 
 ### task：统一项目常用命令
 
-可以在 `mise.toml` 中定义任务，将安装、开发和构建命令统一成容易记忆的入口。以下是可追加到本仓库配置的示例：
+在 `mise.toml` 中定义脚本任务，可用 `depends` 声明前置依赖任务：
 
 ```toml
 [tasks.setup]
@@ -191,69 +136,37 @@ description = "安装项目依赖"
 run = "pnpm install"
 
 [tasks.dev]
-description = "后台启动文档站"
+description = "后台启动文档服务"
 run = "pnpm astro dev --background"
 
 [tasks.build]
-description = "构建文档站"
-run = "pnpm build"
-```
-
-查看与运行任务：
-
-```sh
-mise tasks ls
-mise tasks info build
-mise run setup
-mise run dev
-mise run build
-```
-
-`mise run` 会加载项目配置中的工具和环境变量，无需事先激活交互式 shell。
-
-如果任务需要前置步骤，可以声明依赖。例如让构建前先完成依赖安装，将上面的 `build` 任务改为：
-
-```toml
-[tasks.build]
-description = "安装依赖后构建文档站"
+description = "安装依赖并构建项目"
 depends = ["setup"]
 run = "pnpm build"
 ```
 
-此时 `mise run build` 会等待 `setup` 成功后再构建。如果 `depends` 包含多个任务，这些前置任务可以并行运行，列表顺序不代表执行顺序。更多用法见 [mise Tasks](https://mise.jdx.dev/tasks/)。
+查看与执行任务（自动加载项目工具与环境变量）：
 
-### env：为项目设置环境变量
+```sh
+mise tasks ls      # 查看可用任务列表
+mise run dev       # 运行开发任务
+mise run build     # 先执行 setup，成功后执行 build
+```
 
-在同一个 `mise.toml` 中添加 `[env]`：
+### env：管理项目环境变量
+
+在 `mise.toml` 中添加 `[env]`，进入目录或执行 `mise run` 时会自动注入环境变量；也支持读取本地 `.env` 文件：
 
 ```toml
 [env]
 EIPL_ENV = "development"
-```
-
-启用 shell 集成后，变量会随项目环境加载；通过 `mise exec` 或 `mise run` 运行的命令也能读取它：
-
-```sh
-mise exec -- sh -c 'echo "$EIPL_ENV"'
-```
-
-也可以从 `.env` 文件加载变量：
-
-```toml
-[env]
 _.file = ".env"
 ```
 
-```dotenv
-EIPL_ENV=development
-```
-
-如果已有 `[env]`，将 `_.file` 合并到同一节中，避免重复声明 TOML 表。含有个人凭据的 `.env` 应加入 `.gitignore`；需要共享变量格式时，可提供不含凭据的 `.env.example`。
-
-查看 mise 为当前配置生成的环境：
+查看当前项目生成的环境变量：
 
 ```sh
 mise env
 ```
 
-`mise env` 默认输出适合 shell 使用的环境设置语句，仅查看输出不会激活环境；日常终端自动切换仍使用 `mise activate`。输出可能包含配置中的凭据，分享时应留意具体内容。详见 [mise 环境变量指南](https://mise.jdx.dev/environments/)。
+含有密钥或个人凭据的 `.env` 文件请加入 `.gitignore`，仅在仓库中提交 `mise.toml` 或不含敏感信息的 `.env.example`。更多配置参见 [mise Tasks 文档](https://mise.jdx.dev/tasks/) 与 [mise Environments 文档](https://mise.jdx.dev/environments/)。

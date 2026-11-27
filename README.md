@@ -27,7 +27,7 @@ pnpm preview
 
 | 页面 | 源码 | 地址 |
 | --- | --- | --- |
-| 文档首页 | `src/content/docs/index.mdx` | `/` |
+| 文档首页 | `src/content/docs/文档首页.mdx` | `/` |
 | 如何添加一篇文档 | `src/content/docs/write_guides/adding-documents.mdx` | `/write_guides/adding-documents/` |
 | Markdown 元素示例 | `src/content/docs/write_guides/markdown.md` | `/write_guides/markdown/` |
 | 内置 MDX 组件 | `src/content/docs/write_guides/components.mdx` | `/write_guides/components/` |

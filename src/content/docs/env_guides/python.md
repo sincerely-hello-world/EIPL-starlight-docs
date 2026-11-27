@@ -5,7 +5,7 @@ sidebar:
   label: Python 与 uv
   order: 3
 ---
-**mise 只管理 uv，Python、虚拟环境和依赖都交给 uv。** 以下命令适用于 Linux 的 Bash / Zsh；先完成 [mise 安装与激活](../mise/#1-安装-mise)，并退出已激活的 Conda 环境。
+**mise 只管理 uv，Python、虚拟环境和依赖都交给 uv。** 以下命令适用于 Linux 的 Bash / Zsh；先完成 [mise 安装与激活](../mise/#安装-mise)，并退出已激活的 Conda 环境。
 
 在 Python 项目目录中准备工具：
 
@@ -86,7 +86,7 @@ url = "https://mirrors.aliyun.com/pypi/simple/"
 default = true
 ```
 
-**个人全局配置**：Linux / macOS 在 `~/.config/uv/uv.toml`（设置了 `XDG_CONFIG_HOME` 时使用对应目录）中添加：
+**个人全局配置**：Linux / macOS 在 `~/.config/uv/uv.toml`中添加：
 
 ```toml
 [[index]]
@@ -114,9 +114,14 @@ uv add "torch==2.13.0" "torchvision==0.28.0" \
   --index pytorch=https://download.pytorch.org/whl/cu132
 ```
 
-命令会在项目中记录 PyTorch 下载源和包的来源绑定。在生成的 `[[tool.uv.index]]` 中，给 `name = "pytorch"` 的源补上 `explicit = true`，让它只用于显式绑定的包；普通包继续使用阿里云镜像。
+命令会在项目中记录 PyTorch 下载源和包的来源绑定。
 
-本例版本可在官方 [CPU 包索引](https://download.pytorch.org/whl/cpu/torch/) 和 [CUDA 13.2 包索引](https://download.pytorch.org/whl/cu132/torch/) 中查看。GPU 机器需有兼容的 NVIDIA 显卡与驱动；`cu132` 表示 PyTorch 构建使用的 CUDA 版本，不会替你安装驱动。其他 CUDA 版本按 [PyTorch 官方安装说明](https://pytorch.org/get-started/locally/) 选择对应索引。
++ 在生成的 `[[tool.uv.index]]` 中，给 `name = "pytorch"` 的源补上 `explicit = true`，让它只用于显式绑定的包；普通包继续使用阿里云镜像。
+
++ 本例版本可在官方 [CPU 包索引](https://download.pytorch.org/whl/cpu/torch/) 和 [CUDA 13.2 包索引](https://download.pytorch.org/whl/cu132/torch/) 中查看。
+
++ GPU 机器需有兼容的 NVIDIA 显卡与驱动；`cu132` 表示 PyTorch 构建使用的 CUDA 版本，不会安装驱动。
++ 其他 CUDA 版本按 [PyTorch 官方安装说明](https://pytorch.org/get-started/locally/) 选择对应索引。
 
 验证安装：
 
@@ -141,7 +146,11 @@ uv run python main.py         # 运行程序
 
 ## 例二：复现可选 CPU / CUDA 的项目
 
+>  已经是uv管理的项目，一般有`pyproject.toml`，可完整复现环境。
+
 下面的模板面向 **Linux x86_64、Python 3.12**，通过 `cpu` / `cuda` 两组可选依赖选择 PyTorch 版本。
+
+1. 在项目根目录导入已经有的 `pyproject.toml`
 
 ```toml
 [project]
@@ -202,33 +211,18 @@ explicit = true
 
 `conflicts` 保证 CPU 和 CUDA 不能同时启用；`sources` 为两组选项分别指定下载源。配置方式见 [uv 的 PyTorch 集成指南](https://docs.astral.sh/uv/guides/integration/pytorch/)。
 
-### 首次生成锁文件
-
-先按例一执行 `uv init --python 3.12`，再用上面的模板替换 `pyproject.toml`，然后执行：
+2. 同步uv管理的python环境：
 
 ```sh
-uv lock
-```
+mise use uv@latest
 
-提交 `mise.toml`、`.python-version`、`pyproject.toml` 和生成的 `uv.lock`。锁文件记录两组选项，实际同步时只选择一组。
-
-### 获取项目后同步
-
-在项目根目录执行：
-
-```sh
-mise trust
-mise install
-```
-
-按机器选择一条同步命令：
-
-```sh
 # CPU 环境
-uv sync --locked --extra cpu
+uv sync  --extra cpu
 
 # 或：CUDA 13.2 环境
-uv sync --locked --extra cuda
+uv sync  --extra cuda
+
+# 该模板应始终选择一个 extra； cpu/gpu版本二选一
 ```
 
 运行程序时:
@@ -240,46 +234,29 @@ uv run python -c "import torch; print(torch.cuda.is_available())"
 
 切换 CPU / GPU 时，重新执行对应的同步命令即可。
 
-该模板应始终选择一个 extra；`pytorch-lightning` 本身也依赖 torch，不带选项时可能从默认镜像解析到另一种构建。
-
-不要使用 `--all-extras`，也不要在已同步 GPU 环境后执行不带 `--extra cuda` 的普通 `uv run`。
-
-如果修改依赖，先更新声明并运行 `uv lock`，再使用选定 extra 同步；`--locked` 遇到配置与锁文件不一致时会报错。
 
 ## 例三：将旧 pip / Conda 项目迁移到 uv
 
+导出旧环境的依赖
+
+**在旧环境中，使用** `pip freeze` **导出依赖清单。**
+
+* **如果是 pip 环境** **：直接激活虚拟环境后执行** `pip freeze > requirements.txt`。
+
 ### 已有 requirements.txt
 
-在旧项目目录中初始化 uv（已有 `pyproject.toml` 时跳过 `uv init`）：
+项目目录中初始化 uv ：
 
 ```sh
 mise use uv@latest
+
+# 初始化 需要的python版本环境
 uv init --python 3.12
-uv add -r requirements.txt
-uv sync --locked
+
+# 如果有环境依赖清单， 直接导入
+uv add -r requirements.txt 
+
+uv sync
 ```
 
-如果有开发依赖清单，再执行 `uv add -r requirements-dev.txt`。下载源配置按例一添加；迁移 PyTorch 时按例一或例二明确 CPU / CUDA 来源。导入不会自动保留 requirements 中所有安装选项，详见 [uv 的 pip 项目迁移指南](https://docs.astral.sh/uv/guides/migration/pip-to-project/)。
-
-### 只有旧的 pip / Conda 环境
-
-先在旧环境中导出参考资料，再退出旧环境。下面按实际情况选择一种：
-
-```sh
-# 已激活的旧 pip 虚拟环境
-python -m pip freeze > requirements-legacy.txt
-deactivate
-```
-
-```sh
-# 已激活的旧 Conda 环境
-conda env export > environment-legacy.yml
-python -m pip freeze > requirements-legacy.txt
-conda deactivate
-```
-
-从导出结果中整理项目直接使用的 Python 包，写成 `requirements.txt`，再按上面的导入步骤迁移。删除失效的本地路径、Conda 专用构建记录，并按 Python 3.12 的兼容性调整版本；不要直接把 `conda list --export` 的结果传给 `uv add -r`。
-
-uv 不能直接导入 `environment.yml`，也不会代替 Conda 安装系统库或 CUDA 工具链。Conda 清单中的非 Python 依赖需另行准备；PyTorch 则按前面的专用索引配置。
-
-最后用 `uv run python main.py` 或项目测试命令检查功能，通过后提交 `mise.toml`、`.python-version`、`pyproject.toml` 和 `uv.lock`，将 `.venv/` 加入 `.gitignore`。
+ 导入不会自动保留 requirements 中所有安装选项，详见 [uv 的 pip 项目迁移指南](https://docs.astral.sh/uv/guides/migration/pip-to-project/)。

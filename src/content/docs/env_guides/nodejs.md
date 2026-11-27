@@ -15,7 +15,7 @@ Linux / macOS 使用官方安装脚本：
 curl -fsSL https://mise.run | sh
 ```
 
-安装后还需激活终端环境，具体步骤见 [mise 使用指南](../mise/#1-安装-mise)。完成后检查：
+安装后还需激活终端环境，具体步骤见 [mise 使用指南](../mise/#安装-mise)。完成后检查：
 
 ```sh
 mise --version
