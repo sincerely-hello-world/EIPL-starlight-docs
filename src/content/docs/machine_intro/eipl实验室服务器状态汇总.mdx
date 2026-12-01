@@ -2,13 +2,15 @@
 title: 实验室服务器配置与登录手册
 description: EIPL 实验室五台服务器的配置、负责人、服务访问方式与普通用户使用说明。
 sidebar:
-  label: 服务器状态与登录
+  label: 服务器状态与管理
   order: 0
   
 ---
 
 import { LinkButton } from '@astrojs/starlight/components';
-import ServerStatusButton from '../../../components/ServerStatusButton.astro';
+import ServerStatusEmbed from '../../../components/ServerStatusEmbed.astro';
+
+{/* import ServerStatusButton from '../../../components/ServerStatusButton.astro'; */}
 
 
 五台机器按各自使用人群手动管理，本文记录现有配置与登录方式，不采用 Ansible /HCL 统一管理。
@@ -17,7 +19,9 @@ import ServerStatusButton from '../../../components/ServerStatusButton.astro';
 未提供的信息以“未提供”标注，具体配置以对应机器和负责人确认为准。
 :::
 
-<ServerStatusButton />
+{/* <ServerStatusButton /> */}
+
+<ServerStatusEmbed />
 
 
 ##  

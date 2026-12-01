@@ -1,28 +1,32 @@
 ---
 title: EIPL-LAB文档
-description: 实验室服务器配置与基本使用说明，以及 Astro 静态文档写作参考。
+description: 实验室服务器配置与基本使用说明。
 slug: index
 hero:
   title: EIPL-LAB文档
-  tagline: 实验室服务器配置与使用说明，以及 Astro 文档写作参考。
-  actions:
-    - text: 服务器状态汇总
-      link: "http://47.101.138.102:61001"
-      icon: external
-    - text: 添加第一篇文档
-      link: ./write_guides/adding-documents/
-      variant: secondary
+  tagline: 实验室服务器配置与使用说明。
+  # actions:
+    # - text: 服务器状态汇总
+    #   # 裸端口 IP 备用: http://47.101.138.102:61001
+    #   link: "https://beszel.luckycyan.com/"
+    #   icon: external
+    # - text: 添加第一篇文档
+    #   link: ./write_guides/adding-documents/
+    #   variant: secondary
 
 ---
 
 import { Card, CardGrid, LinkCard,LinkButton } from '@astrojs/starlight/components';
+import ServerStatusEmbed from '../../components/ServerStatusEmbed.astro';
 
 ## 服务器状态汇总面板
 
 
-<CardGrid>
-  <LinkCard title="服务器状态面板" href="http://47.101.138.102:61001" description="查看服务器的实时状态，显存占用，磁盘占用以及网络状态"  />
-</CardGrid>
+{/* <CardGrid>
+  <LinkCard title="服务器状态面板" href="./machine_intro/eipl实验室服务器状态汇总/" description="查看服务器的实时状态，显存占用，磁盘占用以及网络状态"  />
+</CardGrid> */}
+
+<ServerStatusEmbed />
 
 ---
 

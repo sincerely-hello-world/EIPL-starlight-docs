@@ -1,0 +1,40 @@
+---
+import ServerStatusEmbed from './ServerStatusEmbed.astro';
+
+const BESZEL_BASE_URL = 'https://beszel.luckycyan.com';
+// 裸端口 IP 备用: http://47.101.138.102:61001
+
+const MACHINE_SYSTEMS = {
+	eipl01: {
+		systemId: 'gv4r2nifl024y62', // Beszel 节点名: 908-3080
+		title: '1 号机（908-3080/eipl01）实时状态',
+	},
+	eipl02: {
+		systemId: 'rt6smbe8jfaukkz', // Beszel 节点名: eipl02
+		title: '2 号机（eipl02）实时状态',
+	},
+	eipl03: {
+		systemId: 'bo2j04gqhu76aq8', // Beszel 节点名: eipl03
+		title: '3 号机（eipl03）实时状态',
+	},
+	eipl05: {
+		systemId: '2tn1sug3rkxr8zd', // Beszel 节点名: eipl05
+		title: '5 号机（eipl05）实时状态',
+	},
+} as const;
+
+export type MachineKey = keyof typeof MACHINE_SYSTEMS;
+
+interface Props {
+	machine: MachineKey;
+	title?: string;
+	height?: string;
+	defaultOpen?: boolean;
+}
+
+const { machine, title, height, defaultOpen } = Astro.props;
+const entry = MACHINE_SYSTEMS[machine];
+const src = `${BESZEL_BASE_URL}/system/${entry.systemId}`;
+---
+
+<ServerStatusEmbed src={src} title={title ?? entry.title} height={height} defaultOpen={defaultOpen} />
