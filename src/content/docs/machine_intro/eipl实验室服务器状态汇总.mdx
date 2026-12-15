@@ -31,7 +31,7 @@ import ServerStatusEmbed from '../../../components/ServerStatusEmbed.astro';
 | eipl 01 | 可用 | 袁圣权 | 32 GB | RTX 3080 | Ubuntu 20 | 研一同学 | 1 TB 固态系统盘；4 TB 机械盘 | 机械盘已使用 LVM | 一般为 `/data` |
 | eipl 02 | 可用 | 王佳贺 | 32 GB | RTX 4090D | Ubuntu 26 | 研二同学，少部分研三同学 | 512 GB 固态系统盘；2 TB + 4 TB 机械盘 | 4 TB 机械盘已使用 LVM；   2 TB 机械盘原始挂载； | `/mnt/dataset` 4T   `/mnt/data` 2T |
 | eipl 03 | 可用 | 袁圣权 | 64 GB | RTX 2080 × 2 | Ubuntu 26 | 研一同学 | 512 GB 固态系统盘；1 TB 机械盘 | 机械盘已使用 LVM | 一般为 `/data` |
-| eipl 04 | 可用 | 黄俊晟 | 32 GB | RTX 4090D | Ubuntu 24 | 研三同学 | 未提供 | 未提供 | 未提供 |
+| eipl 04 | 可用 | 黄俊晟 | 32 GB | RTX 4090D | Ubuntu 24 | 研三同学 | 未提供 | 未使用 LVM | 未提供 |
 | eipl 05 | 可用 | 袁圣权 | 128 GB | RTX 3090 | Ubuntu 26 | 研一同学，少部分研二同学 | 1 TB + 1 TB 固态系统盘；4 TB 机械盘 | 机械盘已使用 LVM | 一般为 `/data` |
 
 ## 初始化服务设置
@@ -43,7 +43,7 @@ import ServerStatusEmbed from '../../../components/ServerStatusEmbed.astro';
 | eipl 01 | `42220/42230` | 42222 | `eipl` | 42224 | [打开面板](http://47.101.138.102:42224/eipl) |
 | eipl 02 | `22220/22230` | 22222 | `eipl02` | 22224 | [打开面板](http://47.101.138.102:22224/eipl02) |
 | eipl 03 | `32220/32230` | 32222 | `eipl03` | 32224 | [打开面板](http://47.101.138.102:32224/eipl03) |
-| eipl 04 | 未提供 | 未提供 | 未提供 | 未提供 | 未提供 |
+| eipl 04 | `40020/40030` | 40022 | `eipl04` | 40024 | [打开面板](http://47.101.138.102:40024/eipl04) |
 | eipl 05 | `52220/52230` | 52222 | `eipl05` | 52224 | [打开面板](http://47.101.138.102:52224/eipl05) |
 
 ### 网络与服务访问示意
@@ -113,7 +113,7 @@ sudo pipx install --global nvitop
 # nvidia-smi 查看显卡占用
 ```
 
-Conda 一般已由管理员全局安装，具体以所在机器为准。
+Conda 一般由管理员全局安装，04 号机的 Conda 环境尚未确认。
 
 ---
 
@@ -172,7 +172,7 @@ nvidia-smi # 看显存使用状态
 
 Python 虚拟环境：按个人需要选择 Conda 或 uv。
 
-Conda: 一般已由管理员全局安装，具体以所在机器为准。
+Conda 一般由管理员全局安装，04 号机的 Conda 环境尚未确认。
 
 其他环境： mise/uv 用户级 管理环境即可。
 
@@ -183,5 +183,7 @@ Conda: 一般已由管理员全局安装，具体以所在机器为准。
 <LinkButton href="../eipl02/" variant="secondary" icon="right-arrow">2 号机普通用户使用手册</LinkButton>
 
 <LinkButton href="../eipl03/" variant="secondary" icon="right-arrow">3 号机普通用户使用手册</LinkButton>
+
+<LinkButton href="../eipl04/" variant="secondary" icon="right-arrow">4 号机普通用户使用手册</LinkButton>
 
 <LinkButton href="../eipl05/" variant="secondary" icon="right-arrow">5 号机普通用户使用手册</LinkButton>

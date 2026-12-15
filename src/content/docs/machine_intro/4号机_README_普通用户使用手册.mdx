@@ -1,0 +1,41 @@
+---
+title: 实验室 4 号机｜普通用户使用手册
+description: 使用 SSH 或 VS Code 登录 EIPL 实验室 4 号机。
+slug: machine_intro/eipl04
+sidebar:
+  label: 4 号机使用手册
+  order: 4
+---
+
+请联系 4 号机负责人黄俊晟领取个人用户名和初始密码。将下方命令中的 `yourname` 换成你的用户名。
+
+## 1. 通过 SSH 登录
+
+在个人电脑上打开 PowerShell（Windows）或终端（macOS / Linux），运行以下命令。
+
+```bash
+ssh -p 40022 yourname@47.101.138.102
+```
+
+首次连接时，请向负责人核对服务器账号，确认一致后输入 `yes` 并回车。看到 `password` 提示后输入个人密码并回车。输入时屏幕不会显示字符。
+
+首次登录后，建议在服务器上运行 `passwd`，按提示输入当前密码，再输入两遍新密码。结束使用时，运行 `exit` 退出。
+
+## 2. 配置 SSH Config 别名
+
+在**个人电脑**的 `~/.ssh/config`（Windows 为 `C:\Users\<个人电脑用户名>\.ssh\config`）中添加以下配置，将 `yourname` 换成你的服务器用户名。
+
+```text
+Host eipl04
+    HostName 47.101.138.102
+    Port 40022
+    User yourname
+```
+
+保存后，在个人电脑的终端运行 `ssh eipl04` 即可登录。
+
+## 3. 通过 VS Code 登录
+
+1. 在个人电脑的 VS Code 中安装 **Remote - SSH** 扩展。
+2. 打开命令面板，运行 **Remote-SSH: Connect to Host...**，选择 `eipl04`。如果提示选择平台，请选 **Linux**。
+3. 输入个人密码。连接成功后，选择「文件 → 打开文件夹」，打开服务器上的项目目录。
