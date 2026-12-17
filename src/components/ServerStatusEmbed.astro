@@ -1,4 +1,6 @@
 ---
+import { BESZEL_BASE_URL } from './beszel';
+
 interface Props {
 	src?: string;
 	title?: string;
@@ -7,8 +9,7 @@ interface Props {
 }
 
 const {
-	// 裸端口 IP 备用: http://47.101.138.102:61001
-	src = 'https://beszel.luckycyan.com/',
+	src = BESZEL_BASE_URL,
 	title = '服务器状态汇总面板',
 	height = '720px',
 	defaultOpen = true,
@@ -40,7 +41,7 @@ const isCollapsed = !defaultOpen;
 	<div class="embed-frame-wrap" hidden={isCollapsed}>
 		<iframe
 			class="embed-frame"
-			src={src}
+			data-src={src}
 			title={title}
 			loading="lazy"
 			referrerpolicy="no-referrer"
@@ -56,9 +57,20 @@ const isCollapsed = !defaultOpen;
 			const header = root.querySelector<HTMLElement>('.embed-header');
 			const toggle = root.querySelector<HTMLButtonElement>('.embed-toggle');
 			const frameWrap = root.querySelector<HTMLElement>('.embed-frame-wrap');
-			if (!header || !toggle || !frameWrap) return;
+			const frame = frameWrap?.querySelector('iframe');
+			const src = frame?.dataset.src;
+			if (!header || !toggle || !frameWrap || !frame || !src) return;
 
 			root.dataset.bound = 'true';
+			// HTTPS 页面无法嵌入 HTTP 面板，保留新标签页入口。
+			if (location.protocol === 'https:' && src.startsWith('http:')) {
+				frameWrap.hidden = true;
+				toggle.remove();
+				root.dataset.collapsed = 'true';
+				header.style.cursor = 'default';
+				return;
+			}
+			frame.src = src;
 			header.addEventListener('click', (event) => {
 				if (event.target instanceof Element && event.target.closest('a')) return;
 				const nextCollapsed = root.dataset.collapsed !== 'true';
